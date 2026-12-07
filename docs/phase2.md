@@ -6,7 +6,7 @@
 |---|---|---|
 | PAYMENT-SIMULATOR | 설계 완료 (2026-12-02, 01~15) | PAYMENT-SIMULATOR `docs/phase2/` |
 | Retail-POS | 미착수 | — |
-| Retail-ERP | 설계 중 (2026-11-29 시작) | Retail-ERP `docs/` (주제 E01~E09: `docs/README.md`) |
+| Retail-ERP | 설계 완료 (2026-12-07, E00~E10) | Retail-ERP `docs/` (`docs/README.md`) |
 
 ## PAYMENT-SIMULATOR (`docs/phase2/`)
 
