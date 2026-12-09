@@ -3,7 +3,7 @@
 Payment가 아웃박스로 ERP에 보내는 메시지 3종(결제 상태 · 종료 신호 · 매입 결과)의 필드 형식이다. 묶음 · 결과 코드 · HTTP 응답 · 인증 · 계약 버전은 [수신 공통](수신-공통.md)을 따른다.
 
 - 상태: 초안 (2026-12-09). ERP 구현 3단계 기준
-- 근거: ADR-0006, 0016, 0025, 0040, 0047, 0051, 0052, 0054, 0055, 0057, 0058, 0059, 0063, 0064
+- 근거: ADR-0006, 0016, 0025, 0040, 0047, 0051, 0052, 0054, 0055, 0057, 0058, 0059, 0063, 0065
 - 보내는 쪽 상세: PAYMENT-SIMULATOR `docs/phase2/` 02(결제 상태) · 04(종료 신호) · 07(매입 결과) · 12(`NOT_PROCESSED` · 대사 편입) · 13(`WAITING_RECON`)
 - 받는 쪽 상세: Retail-ERP `docs/` E01(수신 공통) · E03(운영 요청) · E04(이상거래) · E09(정산 대사)
 
@@ -29,7 +29,7 @@ Payment가 아웃박스로 ERP에 보내는 메시지 3종(결제 상태 · 종�
 | 종료 신호 | `POST /api/inbound/v1/ops-request-results` |
 | 매입 결과 | `POST /api/inbound/v1/acquisition-results` |
 
-- 인증: `Authorization: Bearer <Payment용 API 키>` (ADR-0064). Payment 키는 점포에 묶이지 않는다.
+- 인증: `Authorization: Bearer <Payment용 API 키>` (ADR-0065). Payment 키는 점포에 묶이지 않는다.
 - 요청 헤더 `X-REQUEST-ID`: 묶음마다 Payment가 만든다 (ADR-0017).
 - 한 요청에 한 종류 API의 건만, 최대 100건 (수신 공통 1장).
 - 주기: 5분 (ADR-0025). 세 메시지 모두 같은 전송 작업이 보내고, 묶음은 종류별로 나눈다.
