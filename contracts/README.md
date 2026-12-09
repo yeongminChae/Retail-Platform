@@ -7,6 +7,6 @@
 | [ERP 수신 공통](수신-공통.md) (묶음 · 건별 결과 코드 · HTTP 응답 · 응답 본문) | ERP | Retail-POS 점포 서버, Payment Server | 결정 (ADR-0052, 0063), 응답 본문 초안 (2026-12-09) |
 | [결제 API](결제-API.md) (승인 · 조회 · 취소 · 취소 조회 · 망취소 · 카드 공개키) | Payment Server | Retail-POS | 초안 (2026-12-09, 설계 기준 · 코드와 다른 곳은 Payment 과제), OpenAPI 미작성 |
 | [점포 서버 → ERP 전송](점포-전송.md) (판매 · 반품 · 무효 · 결번 · 마감 요약 · 이상거래) | ERP | Retail-POS 점포 서버 | 초안 (2026-12-09), OpenAPI 미작성 |
-| 기준정보 배포 (일배치 전체 · 버전 이후 변경분) | ERP | Retail-POS 점포 서버 | 방식 결정 (ADR-0034), 스펙 미작성 |
+| [기준정보 배포](기준정보-배포.md) (일배치 전체 · 버전 이후 변경분) | ERP | Retail-POS 점포 서버 | 초안 (2026-12-09), OpenAPI 미작성 |
 | [Payment → ERP 전송](Payment-전송.md) (결제 상태 · 종료 신호 · 매입 결과) | ERP | Payment Server | 초안 (2026-12-09), OpenAPI 미작성 |
 | Payment → ERP 가져오기 (운영 요청 대기 목록 · 연결표 · 매입 제외 목록) | ERP | Payment Server | 방식 결정 (ADR-0040, 0048, 0057), 스펙 미작성 |
