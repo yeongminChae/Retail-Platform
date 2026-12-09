@@ -4,7 +4,7 @@
 
 | 계약 | 제공 | 사용 | 상태 |
 |---|---|---|---|
-| [ERP 수신 공통](수신-공통.md) (묶음 · 건별 결과 코드 · HTTP 응답 · 응답 본문) | ERP | Retail-POS 점포 서버, Payment Server | 결정 (ADR-0052), 응답 본문 초안 (2026-12-09) |
+| [ERP 수신 공통](수신-공통.md) (묶음 · 건별 결과 코드 · HTTP 응답 · 응답 본문) | ERP | Retail-POS 점포 서버, Payment Server | 결정 (ADR-0052, 0063), 응답 본문 초안 (2026-12-09) |
 | 결제 API (승인 · 조회 · 취소 · 취소 조회 · 망취소) | Payment Server | Retail-POS | 구현 있음 (PAYMENT-SIMULATOR), 스펙 미작성 |
 | [점포 서버 → ERP 전송](점포-전송.md) (판매 · 반품 · 무효 · 결번 · 마감 요약 · 이상거래) | ERP | Retail-POS 점포 서버 | 초안 (2026-12-09), OpenAPI 미작성 |
 | 기준정보 배포 (일배치 전체 · 버전 이후 변경분) | ERP | Retail-POS 점포 서버 | 방식 결정 (ADR-0034), 스펙 미작성 |
