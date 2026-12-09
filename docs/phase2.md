@@ -5,7 +5,7 @@
 | 시스템 | 상태 | 위치 |
 |---|---|---|
 | PAYMENT-SIMULATOR | 설계 완료 (2026-12-02, 01~15) | PAYMENT-SIMULATOR `docs/phase2/` |
-| Retail-POS | 미착수 | — |
+| Retail-POS | 진행 중 (P01 판매 전송 형식, 2026-12-09) | Retail-POS `docs/` (`docs/README.md`) |
 | Retail-ERP | 설계 완료 (2026-12-07, E00~E10) | Retail-ERP `docs/` (`docs/README.md`) |
 
 ## PAYMENT-SIMULATOR (`docs/phase2/`)
