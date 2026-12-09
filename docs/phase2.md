@@ -5,7 +5,7 @@
 | 시스템 | 상태 | 위치 |
 |---|---|---|
 | PAYMENT-SIMULATOR | 설계 완료 (2026-12-02, 01~15) | PAYMENT-SIMULATOR `docs/phase2/` |
-| Retail-POS | 설계 완료 (2026-12-09, P01~P07, 세션 브랜치 `claude/retail-pos-phase2-design-yo43vw`) | Retail-POS `docs/` (`docs/README.md`) |
+| Retail-POS | 설계 완료 (2026-12-09, P01~P07) | Retail-POS `docs/` (`docs/README.md`) |
 | Retail-ERP | 설계 완료 (2026-12-07, E00~E10) | Retail-ERP `docs/` (`docs/README.md`) |
 
 ## PAYMENT-SIMULATOR (`docs/phase2/`)
