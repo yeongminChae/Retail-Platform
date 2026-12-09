@@ -187,7 +187,12 @@
 **응답 `data`**: 승인 응답과 같은 형식. `attemptSeq`에 실제 조회한 시도 순번이 들어간다.
 
 - Payment는 `UNKNOWN_TIMEOUT`과 만든 지 5초 넘은 `PROCESSING`을 VAN에 물어 확정한다. 5초 이하 `PROCESSING`, VAN이 못 찾음, 저장된 확정과 다름은 `UNKNOWN`이다 (PAYMENT-SIMULATOR 14).
-- `NOT_FOUND`(그 posTrx의 승인이 Payment에 없음): Payment가 시도를 저장하지 못한 것이므로 **미전송과 같이 다룬다.** 같은 posTrx로 다시 승인한다. 늦게 도착한 원래 요청이 승인되면 다시 보낸 요청은 같은 내용이라 저장된 승인을 다시 받는다. 다른 결제로 넘어간 뒤 원래 요청이 승인되면 ERP 대사가 "판매에 쓰이지 않은 승인"으로 잡는다 (ADR-0057).
+- `NOT_FOUND`(그 posTrx의 승인이 Payment에 없음): Payment가 시도를 저장하지 못한 것이므로 **미전송과 같이 다룬다.** 같은 posTrx로 다시 승인한다.
+  - 없는 경우: 요청이 Payment에 닿지 않음, 시도 저장(TX1) 실패, VAN에 안 나가서 시도를 지움(request-not-sent 정리), 또는 원래 요청이 아직 시도를 저장하기 전.
+  - 마지막 경우에도 안전하다. Payment는 같은 posTrx의 승인을 VAN 호출 전에 한 줄로 세우고(posTrx 행 잠금), 뒤에 온 요청은 앞 요청이 만든 시도를 보고 같은 내용(금액 · 카드 fingerprint)이면 VAN을 다시 부르지 않고 저장된 결과를 준다. 원래 요청과 다시 보낸 요청 중 어느 쪽이 먼저 와도 VAN 승인은 한 번이다.
+  - 다른 결제로 넘어간 뒤 원래 요청이 승인되면 ERP 대사가 "판매에 쓰이지 않은 승인"으로 잡는다 (ADR-0057).
+  - 확인한 코드: PAYMENT-SIMULATOR `main` `4fa39c2` — `ApprovalPrepareTxService.prepare`(`acquireApprovalSerializationLock` → `findLatestByPosTrx` → `isSameApprovalPayload`면 재응답, 다르면 `POS_TRX_ALREADY_USED`), `PaymentInquiryServiceImpl`(시도 없음 → `NOT_FOUND`).
+- `attemptSeq`를 비워 마지막 시도를 조회할 때, 마지막 시도가 request-not-sent 정리로 지워졌으면 그 앞의 `DECLINED` 시도가 나온다. 점포 서버는 거절로 보고 같은 posTrx로 다시 승인하므로 결과는 같다.
 
 ### 4.3 취소 `POST /api/v1/payments/cancel`
 
