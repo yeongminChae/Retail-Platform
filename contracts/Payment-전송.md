@@ -209,5 +209,5 @@ ERP 운영 요청(운영 확정 · 운영 취소, ADR-0040)을 Payment가 처리
 - 미정
   - 카드사 코드 목록(`cardCompanyCode` 값). 시스템 간 코드 규칙(backlog)과 함께 정한다. 그때까지 예시 값은 자리표시다.
   - 반송 사유 코드 목록(`returned.reasonCode`). PAYMENT-SIMULATOR 07에서 정한다.
-  - 응답 시간 상한.
+- 타임아웃은 [수신 공통](수신-공통.md) 6장 (ADR-0066).
 - OpenAPI(YAML)는 구현 단계에서 이 문서를 옮겨 만든다.
