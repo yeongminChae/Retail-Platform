@@ -10,9 +10,9 @@
 
 | 레포 | 역할 | 상태 |
 |---|---|---|
-| [Retail-POS](https://github.com/yeongminChae/Retail-POS) | 판매 오케스트레이션 (장바구니 · 판매 · 결제 요청 · 반품) | 리팩토링·버그 수정 완료, API 변경 진행 중 |
-| [PAYMENT-SIMULATOR](https://github.com/yeongminChae/PAYMENT-SIMULATOR) | 결제 중계 서버 (승인 · 조회 · 취소 · 망취소 · Recovery) + VAN Simulator | 독립 프로젝트로 완성, 연동 전 |
-| Retail-ERP | 기준정보 · 구매 · 입고 · 재고 원장 · 마감 · 대사 | 설계 전 |
+| [Retail-POS](https://github.com/yeongminChae/Retail-POS) | 점포 서버: 판매 오케스트레이션 (장바구니 · 판매 · 결제 요청 · 반품 · 마감 · 아웃박스) | 2단계 설계 완료 (`docs/` P01~P07), 구현 대기 |
+| [PAYMENT-SIMULATOR](https://github.com/yeongminChae/PAYMENT-SIMULATOR) | 결제 중계 서버 (승인 · 조회 · 취소 · 망취소 · Recovery · 매입) + VAN Simulator | 독립 프로젝트로 완성, 플랫폼 연동 설계 완료 (`docs/phase2/` 00~15), 구현 대기 |
+| [Retail-ERP](https://github.com/yeongminChae/Retail-ERP) | 기준정보 · 구매 · 입고 · 재고 원장 · 마감 · 대사 · 정산 | 설계 완료 (`docs/` E00~E10), 코드 없음 |
 
 로컬에서는 한 폴더 아래 나란히 clone한다 ([ADR-0001](docs/adr/0001-형제-레포-구조.md)).
 
@@ -31,18 +31,18 @@ docs/
 ├── summary.md        1단계 설계 요약 (지금 유효한 결정만) ← 처음 읽을 문서
 ├── standards.md      상용화 기준 체크리스트 (모든 설계의 판단 기준)
 ├── architecture.md   시스템 경계 · 데이터 소유권 · 연계 방식
-├── flows/            end-to-end 업무 흐름 (입고 · 판매 · 반품 · 마감 · 대사)
+├── flows/            end-to-end 업무 흐름 (판매 · 반품 · 일마감 · 대사)
 ├── adr/              시스템 간 결정 기록
 └── backlog.md        나중에 설계할 것 (미룬 항목)
-contracts/            시스템 간 API 스펙 · 이벤트 스키마
-e2e/                  시스템을 넘나드는 시나리오 테스트
+contracts/            시스템 간 API 계약 (수신 공통 · 결제 API · 전송 · 기준정보 · 코드 목록)
+e2e/                  시스템을 넘나드는 시나리오 테스트 (지금은 시나리오 목록)
 ```
 
 ## 설계 진행 순서
 
 | 단계 | 내용 | 상태 |
 |---|---|---|
-| 0 | 상용화 기준 확정 | 진행 중 |
-| 1 | 플랫폼 설계 — 경계 · 데이터 소유권 · 연계 계약 · 공통 규칙 · 장애 정책 | **1차 완료** (ADR-0001~0042, 요약: [docs/summary.md](docs/summary.md)) |
-| 2 | 모듈별 고도화 — POS · Payment Server · ERP 상세 | 대기 |
-| 3 | ERD · API 스펙 → 각 레포의 구현 배치 계획 | 대기 |
+| 0 | 상용화 기준 확정 | 1차 완료 ([docs/standards.md](docs/standards.md)). 남은 것: 개인정보 법적 요구 확인, 성능 수치 |
+| 1 | 플랫폼 설계 — 경계 · 데이터 소유권 · 연계 계약 · 공통 규칙 · 장애 정책 | **완료** (ADR-0001~0067, 요약: [docs/summary.md](docs/summary.md)) |
+| 2 | 모듈별 고도화 — POS · Payment Server · ERP 상세, 계약 · 흐름 · e2e 시나리오 | **완료** (2026-12-13). 각 레포 `docs/`, [contracts/](contracts/README.md), [docs/flows/](docs/flows/README.md), [e2e/](e2e/README.md) |
+| 3 | OpenAPI · 구현 계획 → 각 레포 구현, e2e 실행 | 다음 |
