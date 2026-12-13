@@ -154,13 +154,13 @@
 | `attemptSeq` | 이 승인 시도의 순번. 점포 서버는 판매 결제 항목에 싣는다 (ADR-0058) |
 | `finalStatus` | `APPROVED` / `DECLINED` / `UNKNOWN_TIMEOUT` / `PROCESSING` |
 | `approvalNo` · `approvedAt` | 승인일 때. 판매 메시지에 그대로 싣는다 |
-| `declineCode` | 거절일 때 VAN 거절 코드 |
+| `declineCode` | 거절일 때 VAN 원래 거절 코드 (참고용, 판단에 쓰지 않음). 플랫폼 코드는 `reasonCode` (ADR-0067) |
 | `card` | 마스킹 정보 (BIN8 · 끝 4자리 · 브랜드). 카드번호 원문은 없다 (ADR-0006) |
 
 | `resultCode` | `reasonCode` 예 |
 |---|---|
 | `OK` | — |
-| `DECLINED` | VAN 거절 코드, 또는 VAN 호출 전 거부: `TERMINAL_NOT_REGISTERED` · `TERMINAL_INACTIVE` · `MERCHANT_INACTIVE` (06), `CARD_DECRYPT_FAILED` · `CARD_ENVELOPE_EXPIRED` · `CARD_KEY_UNKNOWN` · `CARD_ENVELOPE_REPLAYED` · `INVALID_CARD` (09) |
+| `DECLINED` | VAN 거절 사유([코드 목록](코드-목록.md) 3장, 예: `ISSUER_DECLINED`), 또는 VAN 호출 전 거부: `TERMINAL_NOT_REGISTERED` · `TERMINAL_INACTIVE` · `MERCHANT_INACTIVE` (06), `CARD_DECRYPT_FAILED` · `CARD_ENVELOPE_EXPIRED` · `CARD_KEY_UNKNOWN` · `CARD_ENVELOPE_REPLAYED` · `INVALID_CARD` (09) |
 | `NOT_SENT` | — |
 | `UNKNOWN` | `IN_PROGRESS` 또는 없음 |
 | `CONFLICT` | `POS_TRX_ALREADY_USED` |
@@ -346,5 +346,5 @@
 - Retail-POS 과제
   - P04 결과 해석을 이 계약의 `resultCode` 표로 맞춘다. 특히 401 · 403 · 404는 미전송, 조회 `NOT_FOUND`는 미전송과 같이.
   - 결과 불명 뒤 조회 · 망취소는 시도 순번 없이 보낸다.
-- 미정: VAN 거절 코드(`declineCode`) 목록(시스템 간 코드 규칙, backlog).
+- VAN 거절 사유는 [코드 목록](코드-목록.md) 3장 (ADR-0067). `reasonCode`에 플랫폼 코드, `declineCode`에 VAN 원래 코드를 싣는다. PAYMENT-SIMULATOR 과제: 승인 거절 `D001` → `reasonCode = ISSUER_DECLINED`.
 - OpenAPI(YAML)는 구현 단계에서 이 문서를 옮겨 만든다.

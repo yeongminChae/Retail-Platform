@@ -145,7 +145,7 @@ ERP 운영 요청(운영 확정 · 운영 취소, ADR-0040)을 Payment가 처리
 | `requestId` | ✔ | 키. ERP 요청 ID |
 | `version` | ✔ | 1 고정 |
 | `result` | ✔ | `DONE` 요청대로 반영 / `CLOSED_NO_CHANGE` 바꾸지 않고 종료 |
-| `reasonCode` | | `DONE`은 보통 `null`, 같은 결과로 이미 확정돼 있었으면 `ALREADY_CONSISTENT`. `CLOSED_NO_CHANGE`는 필수: `TERMINAL_CONFLICT` · `VAN_DECLINED` · `TARGET_NOT_FOUND` · `NOT_UNRESOLVED` · `ALREADY_CANCELLED` · `ALREADY_REVERSED` 등. 목록은 PAYMENT-SIMULATOR 04 3장 |
+| `reasonCode` | | `DONE`은 보통 `null`, 같은 결과로 이미 확정돼 있었으면 `ALREADY_CONSISTENT`. `CLOSED_NO_CHANGE`는 필수: `TERMINAL_CONFLICT` · `VAN_DECLINED` · `TARGET_NOT_FOUND` · `NOT_UNRESOLVED` · `ALREADY_CANCELLED` · `ALREADY_REVERSED` 등. 목록은 [코드 목록](코드-목록.md) 4장 |
 | `posTrx` | ✔ | 요청 대상 승인 posTrx |
 | `cancelPosTrx` | | 운영 취소를 실행했으면 Payment가 체번한 운영 전용 POS의 posTrx (ADR-0047) |
 | `processedAt` | ✔ | 처리를 끝낸 일시 |
@@ -206,8 +206,6 @@ ERP 운영 요청(운영 확정 · 운영 취소, ADR-0040)을 Payment가 처리
 - Retail-ERP 과제
   - E09: 매입 결과를 스냅샷으로 받아, 정산 합계를 최신 스냅샷의 `accepted` · `cancelledAfterAcquisition`으로 계산.
   - E03 · E04: `source = RECONCILIATION` 승인은 "대사 편입 · 카드 반품 불가"로 표시.
-- 미정
-  - 카드사 코드 목록(`cardCompanyCode` 값). 시스템 간 코드 규칙(backlog)과 함께 정한다. 그때까지 예시 값은 자리표시다.
-  - 반송 사유 코드 목록(`returned.reasonCode`). PAYMENT-SIMULATOR 07에서 정한다.
+- 카드사 코드(`cardCompanyCode`) · 반송 사유 코드(`returned.reasonCode`) 목록은 [코드 목록](코드-목록.md) 5 · 6장 (ADR-0067). 종료 신호 `reasonCode`는 같은 문서 4장.
 - 타임아웃은 [수신 공통](수신-공통.md) 6장 (ADR-0066).
 - OpenAPI(YAML)는 구현 단계에서 이 문서를 옮겨 만든다.
