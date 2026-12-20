@@ -7,6 +7,7 @@
   - PAYMENT-SIMULATOR `docs/phase2/` 00~15 · README, `docs/phase2/grilling.md` (Q1~Q13)
   - 이 레포 `contracts/`
 - 각 단계의 세부 작업 · 테스트는 근거 문서의 "구현 작업" · "테스트" 표가 원본이다. 이 문서는 순서 · 일정 · 맞물리는 곳만 다룬다.
+- 단계별 구현 명세는 단계 시작 직전에 각 레포 `docs/impl/<단계>-<이름>.md`로 쓴다 (PA1: PAYMENT-SIMULATOR `docs/impl/PA1-PostgreSQL-통일.md`, PO1: Retail-POS `docs/impl/PO1-뼈대.md`).
 
 ## 1. 일정 가정
 
@@ -112,7 +113,7 @@ PAYMENT-SIMULATOR `docs/phase2/README.md` 구현 순서에 반영함 (2026-12-20
 | M5 | 2027-05-30 | PA10 · PO8 완료 | 두 시스템 2단계 범위 구현 끝. Docker 이미지 · e2e (ERP는 가짜 또는 이미지) |
 
 - 트랙 하나가 늦어지면 **M2 → PO5 시작**이 가장 민감하다. PA4 · PA5가 늦으면 PO5는 가짜 Payment로 먼저 짜고, 실서버 확인만 M3 쪽으로 미룬다 (P04 4장은 원래 가짜 서버 테스트).
-- POS는 PO1부터 `Authorization: Bearer` 헤더를 싣는다. Payment가 검사를 켜는 것은 PA9이다.
+- POS는 Payment 클라이언트를 만드는 PO5부터 `Authorization: Bearer` 헤더를 싣는다. Payment가 검사를 켜는 것은 PA9이다. 그 사이 Payment는 헤더를 무시한다.
 
 ## 6. 미정
 
