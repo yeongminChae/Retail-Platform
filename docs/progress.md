@@ -20,7 +20,7 @@
 
 | 단계 | 내용 | 계획 | 상태 | 시작 | 완료 | 명세 | PR | 비고 |
 |---|---|---|---|---|---|---|---|---|
-| PA1 | PostgreSQL 통일 · Recovery 기본 켜기 | W1 | 진행 | 2026-12-20 | | [PA1](https://github.com/yeongminChae/PAYMENT-SIMULATOR/blob/develop/docs/impl/PA1-PostgreSQL-통일.md) | | |
+| PA1 | PostgreSQL 통일 · Recovery 기본 켜기 | W1 | 진행 | 2026-12-20 | | [PA1](https://github.com/yeongminChae/PAYMENT-SIMULATOR/blob/develop/docs/impl/PA1-PostgreSQL-통일.md) | | 브랜치 `feature/pa1-postgres`, 공개 테스트 커밋 (12-20) |
 | PA2 | posTrx 형식 · 응답 봉투 · `resultCode` | W2 ~ W3 | 대기 | | | | | |
 | PA3 | 트랜잭션 경계 → 확정기 | W4 ~ W5 | 대기 | | | | | |
 | PA4 | 단말 암호화 (카드 리더 · SDK · 공개키 API) | W6 ~ W7 | 대기 | | | | | |
