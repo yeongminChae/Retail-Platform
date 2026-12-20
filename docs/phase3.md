@@ -1,6 +1,6 @@
 # 3단계 구현 계획 · 일정 — Retail-POS · PAYMENT-SIMULATOR
 
-- 작성: 2026-12-20. 상태: **초안 (일정은 제안, 사용자 확인 전)**
+- 작성: 2026-12-20. 상태: **초안** (순서는 각 레포 문서에 반영함, 기간은 W4 뒤 다시 잡음)
 - 범위: Retail-POS · PAYMENT-SIMULATOR를 **병행** 구현한다. Retail-ERP는 구현하지 않고 가짜 서버(WireMock)로 대신한다 (ADR-0068).
 - 근거 문서
   - Retail-POS `docs/P01`~`P07`, `docs/pos-grill.md` (1~3라운드)
@@ -59,11 +59,13 @@
 |---|---|---|
 | PO2 시작 전 | Retail-ERP E05 기준정보 그릴미 + `contracts/기준정보-배포.md` 확정, `PRODUCT.adultOnly` 추가 (pos-grill 2-Q1) | Retail-ERP 세션 + 이 레포 |
 | PO4 시작 전 | Retail-ERP E01 수신 공통 그릴미 (P01 · P03과 대조) | Retail-ERP 세션 |
-| PA9 시작 전 | `contracts/Payment-가져오기.md` 4장 "점포 · 영업일마다 1회" → "이월 건이 있으면 다음 날 다시 묻는다" (Payment grilling Q8) | 이 레포 |
+| ~~PA9 시작 전~~ | ~~`contracts/Payment-가져오기.md` 4장 "점포 · 영업일마다 1회" → "이월 건이 있으면 다음 날 다시 묻는다" (Payment grilling Q8)~~ → 반영함 (2026-12-20, Q10 포함) | 이 레포 |
 | PO8 | `e2e/` compose · 시나리오 실행 (ADR-0068). ERP 이미지가 없으면 가짜 ERP로 | 이 레포 |
 | 미정 | 결제 API OpenAPI 문서를 만들지 (README 3단계 "OpenAPI") — 계약 문서 + 계약 예시 테스트로 충분한지 | 이 레포 |
 
-## 3. 순서 변경 제안 (Payment README 대비, 확인 필요)
+## 3. 순서 변경 (Payment README 대비)
+
+PAYMENT-SIMULATOR `docs/phase2/README.md` 구현 순서에 반영함 (2026-12-20).
 
 | 변경 | 원래 | 제안 | 이유 |
 |---|---|---|---|
