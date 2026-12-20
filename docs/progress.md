@@ -2,6 +2,7 @@
 
 - 계획 원본: [phase3.md](phase3.md) (순서 · 기간 · 맞물리는 지점). 이 문서는 **실제 진행만** 적는다.
 - 갱신: 단계 시작 · PR 머지 · 지연을 알게 된 때. 마지막 갱신 2026-12-20
+- 작업 방: Claude Code 세션 `[리테일 플랫폼 구축] 일정 계획`(이 문서 갱신) · `Payment 구축`(PA) · `POS 구축`(PO), 태그 `retail-platform`. 구축 방이 단계 시작 · 완료 · 지연을 일정 계획 방에 알리고, 일정 계획 방이 이 문서를 갱신한다.
 - 상태: `대기` · `진행` · `완료` · `지연` · `보류`
 - 주차: W1 = 2026-12-21 ~ 12-27 (phase3.md 4장)
 
@@ -19,7 +20,7 @@
 
 | 단계 | 내용 | 계획 | 상태 | 시작 | 완료 | 명세 | PR | 비고 |
 |---|---|---|---|---|---|---|---|---|
-| PA1 | PostgreSQL 통일 · Recovery 기본 켜기 | W1 | 대기 | | | [PA1](https://github.com/yeongminChae/PAYMENT-SIMULATOR/blob/develop/docs/impl/PA1-PostgreSQL-통일.md) | | |
+| PA1 | PostgreSQL 통일 · Recovery 기본 켜기 | W1 | 진행 | 2026-12-20 | | [PA1](https://github.com/yeongminChae/PAYMENT-SIMULATOR/blob/develop/docs/impl/PA1-PostgreSQL-통일.md) | | |
 | PA2 | posTrx 형식 · 응답 봉투 · `resultCode` | W2 ~ W3 | 대기 | | | | | |
 | PA3 | 트랜잭션 경계 → 확정기 | W4 ~ W5 | 대기 | | | | | |
 | PA4 | 단말 암호화 (카드 리더 · SDK · 공개키 API) | W6 ~ W7 | 대기 | | | | | |
@@ -34,7 +35,7 @@
 
 | 단계 | 내용 | 계획 | 상태 | 시작 | 완료 | 명세 | PR | 비고 |
 |---|---|---|---|---|---|---|---|---|
-| PO1 | 뼈대 (PostgreSQL · Flyway · 기능별 패키지 · ArchUnit · `X-REQUEST-ID`) | W1 ~ W2 | 대기 | | | [PO1](https://github.com/yeongminChae/Retail-POS/blob/develop/docs/impl/PO1-뼈대.md) | | 허용 방향 표(2.7) 확정 필요 |
+| PO1 | 뼈대 (PostgreSQL · Flyway · 기능별 패키지 · ArchUnit · `X-REQUEST-ID`) | W1 ~ W2 | 진행 | 2026-12-20 | | [PO1](https://github.com/yeongminChae/Retail-POS/blob/develop/docs/impl/PO1-뼈대.md) | | 허용 방향 표(2.7) 확정 필요 |
 | PO2 | 기준정보 · 로그인 · 기기 | W3 ~ W5 | 대기 | | | | | 시작 전 ERP E05 그릴미 |
 | PO3 | 영업일 · 체번 · 거래 상태 | W6 ~ W9 | 대기 | | | | | W8 버퍼 포함 |
 | PO4 | 판매 전송 · 아웃박스 | W10 ~ W12 | 대기 | | | | | 시작 전 ERP E01 그릴미 |
@@ -60,3 +61,4 @@
 | 날짜 | 내용 |
 |---|---|
 | 2026-12-20 | 진행 현황 문서 작성. 계획은 phase3.md 초안 기준 |
+| 2026-12-20 | 구축 방 2개 생성, PA1 · PO1 착수 (W1보다 하루 일찍) |
