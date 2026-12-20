@@ -7,6 +7,7 @@
   - PAYMENT-SIMULATOR `docs/phase2/` 00~15 · README, `docs/phase2/grilling.md` (Q1~Q13)
   - 이 레포 `contracts/`
 - 각 단계의 세부 작업 · 테스트는 근거 문서의 "구현 작업" · "테스트" 표가 원본이다. 이 문서는 순서 · 일정 · 맞물리는 곳만 다룬다.
+- 실제 진행(상태 · 날짜 · PR)은 [progress.md](progress.md)에 적는다.
 - 단계별 구현 명세는 단계 시작 직전에 각 레포 `docs/impl/<단계>-<이름>.md`로 쓴다 (PA1: PAYMENT-SIMULATOR `docs/impl/PA1-PostgreSQL-통일.md`, PO1: Retail-POS `docs/impl/PO1-뼈대.md`).
 
 ## 1. 일정 가정

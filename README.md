@@ -30,6 +30,7 @@
 docs/
 ├── summary.md        1단계 설계 요약 (지금 유효한 결정만) ← 처음 읽을 문서
 ├── phase3.md         3단계 구현 계획 · 일정 (POS · Payment 병행)
+├── progress.md       3단계 구현 진행 현황 (단계별 상태 · 실제 날짜 · PR)
 ├── standards.md      상용화 기준 체크리스트 (모든 설계의 판단 기준)
 ├── architecture.md   시스템 경계 · 데이터 소유권 · 연계 방식
 ├── flows/            end-to-end 업무 흐름 (판매 · 반품 · 일마감 · 대사)
@@ -46,4 +47,4 @@ e2e/                  시스템을 넘나드는 시나리오 테스트 (지금�
 | 0 | 상용화 기준 확정 | 1차 완료 ([docs/standards.md](docs/standards.md)). 남은 것: 개인정보 법적 요구 확인, 성능 수치 |
 | 1 | 플랫폼 설계 — 경계 · 데이터 소유권 · 연계 계약 · 공통 규칙 · 장애 정책 | **완료** (ADR-0001~0067, 요약: [docs/summary.md](docs/summary.md)) |
 | 2 | 모듈별 고도화 — POS · Payment Server · ERP 상세, 계약 · 흐름 · e2e 시나리오 | **완료** (2026-12-13). 각 레포 `docs/`, [contracts/](contracts/README.md), [docs/flows/](docs/flows/README.md), [e2e/](e2e/README.md) |
-| 3 | OpenAPI · 구현 계획 → 각 레포 구현, e2e 실행 | 계획 초안 ([docs/phase3.md](docs/phase3.md)) |
+| 3 | OpenAPI · 구현 계획 → 각 레포 구현, e2e 실행 | 계획 초안 ([docs/phase3.md](docs/phase3.md)), 진행 ([docs/progress.md](docs/progress.md)) |
