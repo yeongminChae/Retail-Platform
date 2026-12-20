@@ -20,7 +20,7 @@
 
 | 단계 | 내용 | 계획 | 상태 | 시작 | 완료 | 명세 | PR | 비고 |
 |---|---|---|---|---|---|---|---|---|
-| PA1 | PostgreSQL 통일 · Recovery 기본 켜기 | W1 | 진행 | 2026-12-20 | | [PA1](https://github.com/yeongminChae/PAYMENT-SIMULATOR/blob/develop/docs/impl/PA1-PostgreSQL-통일.md) | | 브랜치 `feature/pa1-postgres`, 공개 테스트 커밋 (12-20) |
+| PA1 | PostgreSQL 통일 · Recovery 기본 켜기 | W1 | 보류 | 2026-12-20 | | [PA1](https://github.com/yeongminChae/PAYMENT-SIMULATOR/blob/develop/docs/impl/PA1-PostgreSQL-통일.md) | | 브랜치 `feature/pa1-postgres`, 공개 테스트 커밋 `5028698` 푸시 (12-20). 0단계(설계 · 인프라) 뒤 Codex로 재개 |
 | PA2 | posTrx 형식 · 응답 봉투 · `resultCode` | W2 ~ W3 | 대기 | | | | | |
 | PA3 | 트랜잭션 경계 → 확정기 | W4 ~ W5 | 대기 | | | | | |
 | PA4 | 단말 암호화 (카드 리더 · SDK · 공개키 API) | W6 ~ W7 | 대기 | | | | | |
@@ -35,7 +35,7 @@
 
 | 단계 | 내용 | 계획 | 상태 | 시작 | 완료 | 명세 | PR | 비고 |
 |---|---|---|---|---|---|---|---|---|
-| PO1 | 뼈대 (PostgreSQL · Flyway · 기능별 패키지 · ArchUnit · `X-REQUEST-ID`) | W1 ~ W2 | 진행 | 2026-12-20 | | [PO1](https://github.com/yeongminChae/Retail-POS/blob/develop/docs/impl/PO1-뼈대.md) | | 브랜치 `feature/po1-skeleton`. 허용 방향 표(2.7) 제안대로 확정, 거래 키(`CartKey` · `CartInfoReqDto`)는 `common`, 장바구니 요청 DTO는 `sale` (12-20) |
+| PO1 | 뼈대 (PostgreSQL · Flyway · 기능별 패키지 · ArchUnit · `X-REQUEST-ID`) | W1 ~ W2 | 보류 | 2026-12-20 | | [PO1](https://github.com/yeongminChae/Retail-POS/blob/develop/docs/impl/PO1-뼈대.md) | | 브랜치 `feature/po1-skeleton`. 허용 방향 표(2.7) 제안대로 확정, 거래 키(`CartKey` · `CartInfoReqDto`)는 `common`, 장바구니 요청 DTO는 `sale` (12-20). 구조 이동 · 공개 테스트 커밋은 방 안에 있음(푸시 전). 0단계 뒤 Codex로 재개 |
 | PO2 | 기준정보 · 로그인 · 기기 | W3 ~ W5 | 대기 | | | | | 시작 전 ERP E05 그릴미 |
 | PO3 | 영업일 · 체번 · 거래 상태 | W6 ~ W9 | 대기 | | | | | W8 버퍼 포함 |
 | PO4 | 판매 전송 · 아웃박스 | W10 ~ W12 | 대기 | | | | | 시작 전 ERP E01 그릴미 |
@@ -62,3 +62,4 @@
 |---|---|
 | 2026-12-20 | 진행 현황 문서 작성. 계획은 phase3.md 초안 기준 |
 | 2026-12-20 | 구축 방 2개 생성, PA1 · PO1 착수 (W1보다 하루 일찍) |
+| 2026-12-20 | PA1 · PO1 보류. 코딩은 Codex가 하기로 하고, 설계 · 인프라(0단계)를 먼저 하기로 함. 일정은 0단계에서 다시 잡는다 |
