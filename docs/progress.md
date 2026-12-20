@@ -35,7 +35,7 @@
 
 | 단계 | 내용 | 계획 | 상태 | 시작 | 완료 | 명세 | PR | 비고 |
 |---|---|---|---|---|---|---|---|---|
-| PO1 | 뼈대 (PostgreSQL · Flyway · 기능별 패키지 · ArchUnit · `X-REQUEST-ID`) | W1 ~ W2 | 진행 | 2026-12-20 | | [PO1](https://github.com/yeongminChae/Retail-POS/blob/develop/docs/impl/PO1-뼈대.md) | | 허용 방향 표(2.7) 확정 필요 |
+| PO1 | 뼈대 (PostgreSQL · Flyway · 기능별 패키지 · ArchUnit · `X-REQUEST-ID`) | W1 ~ W2 | 진행 | 2026-12-20 | | [PO1](https://github.com/yeongminChae/Retail-POS/blob/develop/docs/impl/PO1-뼈대.md) | | 브랜치 `feature/po1-skeleton`. 허용 방향 표(2.7) 제안대로 확정, 거래 키(`CartKey` · `CartInfoReqDto`)는 `common`, 장바구니 요청 DTO는 `sale` (12-20) |
 | PO2 | 기준정보 · 로그인 · 기기 | W3 ~ W5 | 대기 | | | | | 시작 전 ERP E05 그릴미 |
 | PO3 | 영업일 · 체번 · 거래 상태 | W6 ~ W9 | 대기 | | | | | W8 버퍼 포함 |
 | PO4 | 판매 전송 · 아웃박스 | W10 ~ W12 | 대기 | | | | | 시작 전 ERP E01 그릴미 |
